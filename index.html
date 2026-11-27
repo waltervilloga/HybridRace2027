@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ILLCITY Hybrid Race 2027 | Sub-28 Training Plan</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #151e32;
+      --surface-hover: #1e293b;
+      --border: #2a3852;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #0ea5e9;
+      --accent-bright: #38bdf8;
+      --accent-soft: rgba(14, 165, 233, 0.15);
+      --orange: #f97316;
+      --success: #10b981;
+      --purple: #a855f7;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 4rem;
+    }
+
+    header {
+      background: linear-gradient(135deg, #131c31 0%, #0b1120 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 1.25rem 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .badge {
+      background: var(--accent-soft);
+      color: var(--accent-bright);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .meta-row {
+      display: flex;
+      gap: 0.65rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .progress-wrapper {
+      margin-top: 0.9rem;
+    }
+
+    .progress-stats {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 8px;
+      background: #090d16;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--success));
+      transition: width 0.3s ease;
+    }
+
+    /* Navigation Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+      margin: 1.15rem 0;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 0.65rem 0.4rem;
+      border-radius: var(--radius);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    /* Phase Filter Pills */
+    .filter-row {
+      display: flex;
+      gap: 0.45rem;
+      overflow-x: auto;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1rem;
+      scrollbar-width: none;
+    }
+
+    .filter-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    /* Week Cards */
+    .week-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 0.85rem;
+      overflow: hidden;
+    }
+
+    .week-card.completed-week {
+      border-color: rgba(16, 185, 129, 0.5);
+    }
+
+    .week-header {
+      padding: 0.95rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+      gap: 0.75rem;
+    }
+
+    .week-header:hover {
+      background: var(--surface-hover);
+    }
+
+    .week-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .week-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .phase-tag {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .phase-1 { background: rgba(56, 189, 248, 0.15); color: var(--accent-bright); }
+    .phase-2 { background: rgba(168, 85, 247, 0.15); color: var(--purple); }
+    .phase-3 { background: rgba(249, 115, 22, 0.15); color: var(--orange); }
+    .phase-4 { background: rgba(16, 185, 129, 0.15); color: var(--success); }
+
+    .week-dates {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .week-right {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .week-count {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--bg);
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    .week-count.done {
+      color: var(--success);
+      background: rgba(16, 185, 129, 0.15);
+    }
+
+    .chevron {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      transition: transform 0.2s ease;
+    }
+
+    .week-card.open .chevron {
+      transform: rotate(180deg);
+    }
+
+    .week-body {
+      display: none;
+      border-top: 1px solid var(--border);
+      padding: 0.75rem 1rem 1rem;
+    }
+
+    .week-card.open .week-body {
+      display: block;
+    }
+
+    .workout-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.75rem;
+      border-radius: 8px;
+      background: rgba(11, 17, 32, 0.6);
+      border: 1px solid transparent;
+      margin-bottom: 0.6rem;
+      cursor: pointer;
+      transition: border-color 0.2s, opacity 0.2s;
+    }
+
+    .workout-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .workout-item:hover {
+      border-color: var(--border);
+    }
+
+    .workout-item.checked {
+      opacity: 0.6;
+    }
+
+    .workout-item input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      min-width: 20px;
+      border: 2px solid var(--border);
+      border-radius: 6px;
+      margin-top: 2px;
+      cursor: pointer;
+      display: grid;
+      place-content: center;
+      background: var(--bg);
+    }
+
+    .workout-item input[type="checkbox"]:checked {
+      background: var(--success);
+      border-color: var(--success);
+    }
+
+    .workout-item input[type="checkbox"]:checked::before {
+      content: "✓";
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .workout-content {
+      flex: 1;
+    }
+
+    .workout-day {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent-bright);
+      margin-bottom: 0.15rem;
+    }
+
+    .workout-title {
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .workout-item.checked .workout-title {
+      text-decoration: line-through;
+    }
+
+    .workout-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Info Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.1rem;
+      margin-bottom: 1rem;
+    }
+
+    .card h2 {
+      font-size: 1.02rem;
+      margin-bottom: 0.65rem;
+      color: var(--text);
+    }
+
+    .pace-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    .pace-table th,
+    .pace-table td {
+      text-align: left;
+      padding: 0.65rem 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pace-table th {
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+    }
+
+    .pace-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .pace-val {
+      font-weight: 700;
+      color: var(--accent-bright);
+      white-space: nowrap;
+    }
+
+    .station-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .station-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(11, 17, 32, 0.65);
+      border: 1px solid var(--border);
+      padding: 0.65rem 0.8rem;
+      border-radius: 8px;
+      gap: 0.75rem;
+    }
+
+    .station-left {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .station-num {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.75rem;
+      padding: 0.2rem 0.45rem;
+      border-radius: 5px;
+      min-width: 26px;
+      text-align: center;
+    }
+
+    .station-name {
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .station-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .station-target {
+      text-align: right;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent-bright);
+      white-space: nowrap;
+    }
+
+    .strategy-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .strategy-list li {
+      background: rgba(11, 17, 32, 0.65);
+      padding: 0.85rem;
+      border-radius: 8px;
+      border-left: 3px solid var(--accent);
+      font-size: 0.86rem;
+    }
+
+    .strategy-list strong {
+      display: block;
+      margin-bottom: 0.2rem;
+      color: var(--text);
+    }
+
+    .footer-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .reset-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 0.4rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover {
+      border-color: #ef4444;
+      color: #ef4444;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="header-top">
+        <h1>ILLCITY Hybrid Race 2027</h1>
+        <span class="badge">Goal: Sub-28:00 • Mar 13, 2027</span>
+      </div>
+      <div class="meta-row">
+        <span>8 × 400m Run (3.2 km) + 8 Stations</span>
+        <span>•</span>
+        <span>15 Weeks • 4x/Wk</span>
+        <span>•</span>
+        <span id="countdownText">Countdown loading...</span>
+      </div>
+      <div class="progress-wrapper">
+        <div class="progress-stats">
+          <span>Overall Completion</span>
+          <span id="progressLabel">0 / 60 Workouts (0%)</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progressBar"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="schedule">15-Week Plan</button>
+      <button class="tab-btn" data-tab="stations">8 Stations & Paces</button>
+      <button class="tab-btn" data-tab="strategy">Race Strategy</button>
+    </div>
+
+    <!-- SCHEDULE TAB -->
+    <section id="schedule" class="section active">
+      <div class="filter-row">
+        <button class="filter-pill active" data-phase="all">All 15 Weeks</button>
+        <button class="filter-pill" data-phase="1">1. Foundation (W1–4)</button>
+        <button class="filter-pill" data-phase="2">2. Strength End. (W5–8)</button>
+        <button class="filter-pill" data-phase="3">3. Race-Specific (W9–12)</button>
+        <button class="filter-pill" data-phase="4">4. Peak & Taper (W13–15)</button>
+      </div>
+      <div id="weeksContainer"></div>
+    </section>
+
+    <!-- STATIONS & PACES TAB -->
+    <section id="stations" class="section">
+      <div class="card">
+        <h2>Official Race Format & Sub-28 Split Budget</h2>
+        <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.85rem;">
+          Total race distance is <strong>3.2 km running (8 × 400m)</strong> plus 8 stations (Men's / Men's Doubles loads). Targeting <strong>1:30–1:38 per 400m run</strong> (~12:30 total run time) leaves <strong>~15:00</strong> across all 8 stations and transitions.
+        </p>
+        <div class="station-list">
+          <div class="station-row">
+            <div class="station-left">
+              <span class="station-num">01</span>
+              <div>
+                <div class="station-name">40 Plate Ground to Overhead</div>
+                <div class="station-sub">25 lbs Plate (after Run 1: 400m)</div>
+              </div>
+            </div>
+            <div class="station-target">Target: ~1:25</div>
+          </div>
+          <div class="station-row">
+            <div class="station-left">
+              <span class="station-num">02</span>
+              <div>
+                <div class="station-name">40 Box Step Ups</div>
+                <div class="station-sub">20 in Box (after Run 2: 400m)</div>
+              </div>
+            </div>
+            <div class="station-target">Target: ~1:30</div>
+          </div>
+          <div class="station-row">
+            <div class="station-left">
+              <span class="station-num">03</span>
+              <div>
+                <div class="station-name">40m Burpee Broad Jumps</div>
+                <div class="station-sub">Bodyweight (after Run 3: 400m)</div>
+              </div>
+            </div>
+            <div class="station-target">Target: ~1:50</div>
+          </div>
+          <div class="station-row">
+            <div class="station-left">
+              <span class="station-num">04</span>
+              <div>
+                <div class="station-name">40 DB Suitcase Deadlifts</div>
+                <div class="station-sub">35 lbs Dumbbells (after Run 4: 400m)</div>
+              </div>
+            </div>
+            <div class="station-target">Target: ~1:20</div>
+          </div>
+          <div class="station-row">
+            <div class="station-left">
+              <span class="station-num">05</span>
+              <div>
+                <div class="station-name">30 Hand Release Push-Ups</div>
+                <div class="station-sub">Bodyweight (after Run 5: 400m)</div>
+              </div>
+            </div>
+            <div class="station-target">Target: ~1:15</div>
+          </div>
+          <div class="station-row">
+            <div class="station-left">
+              <span class="station-num">06</span>
+              <div>
+                <div class="station-name">120m Farmers Carry</div>
+                <div class="station-sub">24 kg Kettlebells (after Run 6: 400m)</div>
+              </div>
+            </div>
+            <div class="station-target">Target: ~1:15</div>
+          </div>
+          <div class="station-row">
+            <div class="station-left">
+              <span class="station-num">07</span>
+              <div>
+                <div class="station-name">60m Sandbag Lunges</div>
+                <div class="station-sub">20 kg Sandbag (after Run 7: 400m)</div>
+              </div>
+            </div>
+            <div class="station-target">Target: ~2:10</div>
+          </div>
+          <div class="station-row">
+            <div class="station-left">
+              <span class="station-num">08</span>
+              <div>
+                <div class="station-name">60 Wallballs</div>
+                <div class="station-sub">14 lbs Ball (after Run 8: 400m)</div>
+              </div>
+            </div>
+            <div class="station-target">Target: ~2:35</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Running Pace References</h2>
+        <table class="pace-table">
+          <thead>
+            <tr>
+              <th>Workout Type</th>
+              <th>Target Pace</th>
+              <th>400m Split</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>VO₂ Max Repeats</strong><br><span style="font-size:0.75rem;color:var(--text-muted)">Tuesday 300m–800m intervals</span></td>
+              <td class="pace-val">3:25 – 3:40 /km</td>
+              <td>1:22 – 1:28</td>
+            </tr>
+            <tr>
+              <td><strong>Threshold / Lactate</strong><br><span style="font-size:0.75rem;color:var(--text-muted)">Tuesday 800m–1200m repeats</span></td>
+              <td class="pace-val">3:42 – 3:52 /km</td>
+              <td>1:29 – 1:33</td>
+            </tr>
+            <tr>
+              <td><strong>Compromised Race Pace</strong><br><span style="font-size:0.75rem;color:var(--text-muted)">Saturday 400m race splits</span></td>
+              <td class="pace-val">3:45 – 4:05 /km</td>
+              <td>1:30 – 1:38</td>
+            </tr>
+            <tr>
+              <td><strong>Easy Aerobic Run</strong><br><span style="font-size:0.75rem;color:var(--text-muted)">Sunday Zone 2 base</span></td>
+              <td class="pace-val">4:55 – 5:25 /km</td>
+              <td>1:58 – 2:10</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- STRATEGY TAB -->
+    <section id="strategy" class="section">
+      <div class="card">
+        <h2>Sub-28 Race-Day Execution Blueprint</h2>
+        <ul class="strategy-list">
+          <li>
+            <strong>1. Smooth Pacing on Stations 01 & 02 (Plate GTOH & Box Step Ups)</strong>
+            Keep your breathing rhythmic on the 40 Plate Ground-to-Overhead (25 lbs) by using hip drive rather than muscling the plate with your shoulders. On the 40 Box Step Ups (20 in), alternate legs steadily and stand tall at the top to avoid no-reps.
+          </li>
+          <li>
+            <strong>2. Rhythm Over Speed on Burpee Broad Jumps (Station 03)</strong>
+            On 40m Burpee Broad Jumps, step your feet up instead of jumping if your heart rate redlines. Prioritize steady, continuous jumps with zero standing rest between reps.
+          </li>
+          <li>
+            <strong>3. Protect Grip & Triceps Across Stations 04–06</strong>
+            Use a quick hip hinge on the 40 DB Suitcase Deadlifts (35 lbs) and break early (e.g., 12-10-8) on the 30 Hand Release Push-Ups so your triceps don't fail. On the 120m Farmers Carry (24 kg), take fast, short steps with packed shoulders to go unbroken.
+          </li>
+          <li>
+            <strong>4. The Final Leg Push: Sandbag Lunges into 60 Wallballs</strong>
+            Exit Run 7 straight into the 60m Sandbag Lunges (20 kg) with steady, controlled knee touches—avoid resting the bag on the floor. After Run 8, break the 60 Wallballs (14 lbs) into planned sets (e.g., 25-20-15 or 3 × 20) with strict 4-second breathers.
+          </li>
+          <li>
+            <strong>5. 8-Second Transition Rule</strong>
+            Every 400m run is short (~90–98 seconds). Jog immediately out of every station for the first 50m to flush your legs, then lock onto 1:32–1:36/400m pace.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="footer-actions">
+      <span>Progress auto-saves on this device</span>
+      <button class="reset-btn" id="resetBtn">Reset Progress</button>
+    </div>
+  </main>
+
+  <script>
+    const trainingPlan = [
+      // PHASE 1: FOUNDATION (Weeks 1-4)
+      {
+        week: 1,
+        phase: 1,
+        phaseName: "Foundation",
+        dates: "Nov 30 – Dec 6, 2026",
+        workouts: [
+          { day: "Tuesday • Running Intervals", title: "8 × 400m VO₂ Max Repeats", desc: "10 min warm-up + 8 × 400m @ 1:26–1:28/lap (3:35–3:40/km) with 75s rest + 10 min cool-down." },
+          { day: "Thursday • Functional Strength", title: "All 8 Stations Technical Circuit", desc: "3 rounds @ moderate load: 15 Plate GTOH, 16 Box Step Ups, 15m BBJ, 15 DB Suitcase Deadlifts, 12 HR Push-Ups, 40m Farmers Carry, 20m Sandbag Lunges, 20 Wallballs." },
+          { day: "Saturday • Hybrid Simulation (4 Stations)", title: "4-Station Foundation Sim", desc: "4 rounds: 400m Run @ 1:36/lap + 1 station at 60% race volume (Plate GTOH → Box Step Ups → BBJ → DB Deadlifts). 90s rest between rounds." },
+          { day: "Sunday • Easy Aerobic Run", title: "45 min Zone 2 Base Run", desc: "Conversational pace (5:00–5:20/km). Focus on 175+ cadence and relaxed arm swing." }
+        ]
+      },
+      {
+        week: 2,
+        phase: 1,
+        phaseName: "Foundation",
+        dates: "Dec 7 – Dec 13, 2026",
+        workouts: [
+          { day: "Tuesday • Running Intervals", title: "6 × 600m VO₂ Max Repeats", desc: "10 min warm-up + 6 × 600m @ 3:38/km (90s standing/walk rest) + 10 min cool-down." },
+          { day: "Thursday • Functional Strength", title: "All 8 Stations Strength & Form", desc: "3 rounds: 20 Plate GTOH (25 lbs), 20 Box Step Ups (20 in), 20m BBJ, 20 DB Deadlifts (35 lbs), 15 HR Push-Ups, 60m Carry (24 kg), 30m Lunges (20 kg), 25 Wallballs (14 lbs)." },
+          { day: "Saturday • Hybrid Simulation (4–5 Stations)", title: "5-Station Lower-Body Endurance Sim", desc: "5 rounds: 400m Run @ 1:35/lap + HR Push-Ups → Farmers Carry (24 kg) → Sandbag Lunges (20 kg) → Wallballs (14 lbs) → Box Step Ups. 60s rest." },
+          { day: "Sunday • Easy Aerobic Run", title: "50 min Zone 2 Base Run", desc: "Easy aerobic effort; keep heart rate under 75% max throughout." }
+        ]
+      },
+      {
+        week: 3,
+        phase: 1,
+        phaseName: "Foundation",
+        dates: "Dec 14 – Dec 20, 2026",
+        workouts: [
+          { day: "Tuesday • Running Intervals", title: "5 × 800m Aerobic Power", desc: "10 min warm-up + 5 × 800m @ 3:42/km (2 min rest) + 10 min cool-down." },
+          { day: "Thursday • Functional Strength", title: "Grip, Pressing & Core (All 8 Stations)", desc: "4 rounds at 55% race reps across all 8 stations. Focus on unbroken Farmers Carries (24 kg) and crisp Hand Release Push-Up cadence." },
+          { day: "Saturday • Hybrid Simulation (5 Stations)", title: "Continuous 5-Station Block", desc: "Back-to-back with no rest: 400m Run + 25 Plate GTOH → 400m + 25 Box Step Ups → 400m + 25m BBJ → 400m + 25 DB Deadlifts → 400m + 20 HR Push-Ups." },
+          { day: "Sunday • Easy Aerobic Run", title: "55 min Zone 2 Base Run", desc: "Steady aerobic volume builder + 4 × 20s relaxed strides at the end." }
+        ]
+      },
+      {
+        week: 4,
+        phase: 1,
+        phaseName: "Foundation",
+        dates: "Dec 21 – Dec 27, 2026",
+        workouts: [
+          { day: "Tuesday • Running Intervals", title: "10 × 300m Fast Turnover (Deload)", desc: "Reduced volume: 10 × 300m @ 3:28/km with 75s full recovery." },
+          { day: "Thursday • Functional Strength", title: "8-Station Movement Efficiency", desc: "2 rounds of all 8 stations at 50% race volume (75% RPE). Drill fast transitions between movements." },
+          { day: "Saturday • Hybrid Simulation (4–5 Stations)", title: "4-Station Speed Transition Test", desc: "4 × (400m Run @ 1:32/lap + 50% volume station: Carry, Lunges, Wallballs, BBJ) practicing sub-8s transitions." },
+          { day: "Sunday • Easy Aerobic Run", title: "40 min Recovery Aerobic Run", desc: "Easy recovery jog to absorb Phase 1 training load." }
+        ]
+      },
+
+      // PHASE 2: STRENGTH ENDURANCE (Weeks 5-8)
+      {
+        week: 5,
+        phase: 2,
+        phaseName: "Strength Endurance",
+        dates: "Dec 28, 2026 – Jan 3, 2027",
+        workouts: [
+          { day: "Tuesday • Running Intervals", title: "6 × 800m VO₂ Max Progression", desc: "6 × 800m @ 3:38/km (90s jog rest). Hold posture in the final 200m of each rep." },
+          { day: "Thursday • Functional Strength", title: "Overload Carries & Lunges (8 Stations)", desc: "Heavy Farmers Carry & Sandbag Lunges (+10% load for 3 sets), followed by 2 rounds of all 8 stations at 65% race volume." },
+          { day: "Saturday • Hybrid Simulation (5–6 Stations)", title: "6-Station Strength Endurance Sim", desc: "Stations 01–06 at 75% volume with 400m runs @ 1:35/lap between each station." },
+          { day: "Sunday • Easy Aerobic Run", title: "55 min Zone 2 Aerobic Run", desc: "Consistent aerobic pacing; hydrate and refuel well post-run." }
+        ]
+      },
+      {
+        week: 6,
+        phase: 2,
+        phaseName: "Strength Endurance",
+        dates: "Jan 4 – Jan 10, 2027",
+        workouts: [
+          { day: "Tuesday • Running Intervals", title: "4 × 1000m + 4 × 400m", desc: "1000m @ 3:44/km (90s rest), then 400m @ 1:24/lap (60s rest)." },
+          { day: "Thursday • Functional Strength", title: "8-Station Muscular Stamina", desc: "Complete full race volume on HR Push-Ups (30), Farmers Carry (120m), and Wallballs (60), plus 60% volume on the other 5 stations." },
+          { day: "Saturday • Hybrid Simulation (6 Stations)", title: "6-Station Heavy Leg Run Sim", desc: "Stations 03–08 (BBJ, DB Deadlifts, HR Push-Ups, 120m Carry, 60m Lunges, 45 Wallballs) with 400m runs @ 1:35/lap." },
+          { day: "Sunday • Easy Aerobic Run", title: "60 min Zone 2 Long Aerobic Run", desc: "Longest aerobic run of the block; focus on light, quick ground contact." }
+        ]
+      },
+      {
+        week: 7,
+        phase: 2,
+        phaseName: "Strength Endurance",
+        dates: "Jan 11 – Jan 17, 2027",
+        workouts: [
+          { day: "Tuesday • Running Intervals", title: "8 × 500m @ Sub-28 Effort", desc: "8 × 500m @ 3:35/km with short 60s rest to train rapid heart-rate recovery." },
+          { day: "Thursday • Functional Strength", title: "All 8 Stations Under Fatigue", desc: "2 continuous cycles of all 8 stations at 60% race volume (e.g., 24 Plate GTOH, 24 Box Step Ups, 24m BBJ, 24 DB Deadlifts, 18 HRPU, 72m Carry, 36m Lunges, 36 Wallballs)." },
+          { day: "Saturday • Hybrid Simulation (6 Stations)", title: "6-Station Continuous Race Pace Block", desc: "Stations 01–06 at 85% race reps with 400m runs @ 1:34/lap—no mid-session breaks." },
+          { day: "Sunday • Easy Aerobic Run", title: "55 min Zone 2 Aerobic Run", desc: "Relaxed conversational pace to clear residual leg fatigue." }
+        ]
+      },
+      {
+        week: 8,
+        phase: 2,
+        phaseName: "Strength Endurance",
+        dates: "Jan 18 – Jan 24, 2027",
+        workouts: [
+          { day: "Tuesday • Running Intervals", title: "5 × 800m Threshold Cruise (Deload)", desc: "5 × 800m @ 3:46/km (90s rest). Controlled, smooth effort." },
+          { day: "Thursday • Functional Strength", title: "8-Station Crisp Power & Transitions", desc: "All 8 stations at race weight (50% reps); focus on unbroken sets and zero wasted setup time." },
+          { day: "Saturday • Hybrid Simulation (5–6 Stations)", title: "5-Station Pacing Calibration", desc: "5 rounds: 400m Run locked at exact 1:32/lap target pace + 5 stations at 65% reps." },
+          { day: "Sunday • Easy Aerobic Run", title: "45 min Easy Recovery Run", desc: "Keep effort very light ahead of Phase 3." }
+        ]
+      },
+
+      // PHASE 3: RACE-SPECIFIC PREPARATION (Weeks 9-12)
+      {
+        week: 9,
+        phase: 3,
+        phaseName: "Race-Specific Prep",
+        dates: "Jan 25 – Jan 31, 2027",
+        workouts: [
+          { day: "Tuesday • Running Intervals", title: "1200m / 1000m / 800m / 600m / 400m", desc: "Descending ladder from 3:45/km down to 3:25/km with 90s jog rest." },
+          { day: "Thursday • Functional Strength", title: "8-Station Official Race-Weight Conditioning", desc: "All 8 stations at official race weights (75% volume), practicing exact competition rep standards." },
+          { day: "Saturday • Hybrid Simulation (6–7 Stations)", title: "7-Station Race Pace Simulation", desc: "Stations 01–07 in exact race order at 85% station reps with 400m runs @ 1:32–1:35/lap." },
+          { day: "Sunday • Easy Aerobic Run", title: "50 min Zone 2 Aerobic Run", desc: "Steady recovery run; prioritize sleep and protein intake." }
+        ]
+      },
+      {
+        week: 10,
+        phase: 3,
+        phaseName: "Race-Specific Prep",
+        dates: "Feb 1 – Feb 7, 2027",
+        workouts: [
+          { day: "Tuesday • Running Intervals", title: "6 × 800m VO₂ Max / Lactate Tolerance", desc: "6 × 800m @ 3:36/km with 75s rest. Practice surging the final 150m." },
+          { day: "Thursday • Functional Strength", title: "8-Station Lunge-to-Wallball Finisher", desc: "Stations 01–06 at 65% reps, followed by full race volume on Station 07 (60m Sandbag Lunges) straight into Station 08 (60 Wallballs)." },
+          { day: "Saturday • Hybrid Simulation (7 Stations)", title: "7-Station Near-Full Race Sim", desc: "Stations 02–08 in exact race sequence at 90% volume with 400m runs @ sub-28 pace." },
+          { day: "Sunday • Easy Aerobic Run", title: "50 min Zone 2 Aerobic Run", desc: "Easy conversational run to promote recovery." }
+        ]
+      },
+      {
+        week: 11,
+        phase: 3,
+        phaseName: "Race-Specific Prep",
+        dates: "Feb 8 – Feb 14, 2027",
+        workouts: [
+          { day: "Tuesday • Running Intervals", title: "10 × 400m Compromised Speed", desc: "Perform 15 Wallballs or 10m BBJ before reps 1, 3, 5, 7, 9; run all 400m reps @ 1:28–1:30 (60s rest)." },
+          { day: "Thursday • Functional Strength", title: "8-Station Split Timing Session", desc: "All 8 stations at 75% race volume with 90s rest; time each station to verify sub-28 split targets." },
+          { day: "Saturday • Hybrid Simulation (7–8 Stations)", title: "8-Station Half-Volume Speed Rehearsal", desc: "All 8 stations in exact order at 50% station reps + full 8 × 400m runs @ 1:30–1:33/lap." },
+          { day: "Sunday • Easy Aerobic Run", title: "45 min Zone 2 Aerobic Run", desc: "Easy aerobic flush." }
+        ]
+      },
+      {
+        week: 12,
+        phase: 3,
+        phaseName: "Race-Specific Prep",
+        dates: "Feb 15 – Feb 21, 2027",
+        workouts: [
+          { day: "Tuesday • Running Intervals", title: "6 × 600m @ Race Pace + Kick", desc: "400m @ 1:32 + final 200m @ 42s (90s rest)." },
+          { day: "Thursday • Functional Strength", title: "8-Station Tune-Up (Moderate Volume)", desc: "Touch all 8 stations at race weight (50% reps) with full recovery between stations to prime nervous system." },
+          { day: "Saturday • Hybrid Simulation (All 8 Stations)", title: "Peak 8-Station Dress Rehearsal", desc: "Full 8-station race simulation (8 × 400m runs + all 8 stations at 85–90% reps). Rehearse race shoes, fuel, and pacing." },
+          { day: "Sunday • Easy Aerobic Run", title: "40 min Recovery Run", desc: "Light recovery jog; review splits from Saturday's simulation." }
+        ]
+      },
+
+      // PHASE 4: PEAK & TAPER (Weeks 13-15)
+      {
+        week: 13,
+        phase: 4,
+        phaseName: "Peak & Taper",
+        dates: "Feb 22 – Feb 28, 2027",
+        workouts: [
+          { day: "Tuesday • Running Intervals", title: "8 × 400m Sharpness Repeats", desc: "8 × 400m @ 1:25/lap (75s rest). Fast, springy, zero straining." },
+          { day: "Thursday • Functional Strength", title: "8-Station Peak Power (60% Volume)", desc: "All 8 stations at race weight, crisp unbroken sets, generous rest. Leave the gym feeling energized." },
+          { day: "Saturday • Hybrid Simulation (All 8 Stations)", title: "8-Station Fast Pacing Sim (60% Volume)", desc: "All 8 stations in exact order (60% reps) with 8 × 400m runs @ 1:30–1:33/lap to lock in race rhythm." },
+          { day: "Sunday • Easy Aerobic Run", title: "40 min Easy Zone 2 Run", desc: "Relaxed aerobic maintenance." }
+        ]
+      },
+      {
+        week: 14,
+        phase: 4,
+        phaseName: "Peak & Taper",
+        dates: "Mar 1 – Mar 7, 2027",
+        workouts: [
+          { day: "Tuesday • Running Intervals", title: "6 × 400m Race-Pace Rhythm", desc: "6 × 400m @ exact 1:32/lap target pace (75s rest). Dial in internal clock." },
+          { day: "Thursday • Functional Strength", title: "8-Station Taper Primer (45% Volume)", desc: "Race-weight primer touching all 8 stations at ~45% reps. Zero soreness." },
+          { day: "Saturday • Hybrid Simulation (All 8 Stations)", title: "8-Station Mini Dress Rehearsal (35% Volume)", desc: "Quick 14–16 min run-through of all 8 stations (35% reps) + 200m runs at race pace." },
+          { day: "Sunday • Easy Aerobic Run", title: "30 min Easy Shakeout Run", desc: "Short, easy jog + 4 × 15s strides." }
+        ]
+      },
+      {
+        week: 15,
+        phase: 4,
+        phaseName: "Race Week",
+        dates: "Mar 8 – Mar 13, 2027",
+        workouts: [
+          { day: "Tuesday • Running Intervals", title: "5 × 300m Race-Week Openers", desc: "10 min easy warm-up + 5 × 300m @ 3:40/km (90s walk rest) + 5 min cool-down." },
+          { day: "Thursday • Functional Strength", title: "15-Min Nervous System Activation", desc: "1 light round: 10 Plate GTOH, 10 Box Step Ups, 10m BBJ, 10 DB Deadlifts, 8 HRPU, 30m Carry, 15m Lunges, 15 Wallballs." },
+          { day: "Friday • Pre-Race Shakeout", title: "15 min Easy Jog + Mobility", desc: "Optional light shakeout, hydrate with electrolytes, prep race gear." },
+          { day: "Saturday, Mar 13 • RACE DAY", title: "ILLCITY Hybrid Race 2027 — Sub-28 Execution", desc: "8 × 400m @ 1:30–1:36/lap + all 8 stations with sub-8s transitions. Empty the tank on the 60 Wallballs!" }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = "illcity_sub28_hybrid_plan_v2";
+    let completedSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+    let activePhase = "all";
+
+    const weeksContainer = document.getElementById("weeksContainer");
+    const progressBar = document.getElementById("progressBar");
+    const progressLabel = document.getElementById("progressLabel");
+
+    function updateCountdown() {
+      const raceDate = new Date("2027-03-13T08:00:00");
+      const now = new Date();
+      const diffDays = Math.ceil((raceDate - now) / (1000 * 60 * 60 * 24));
+      const el = document.getElementById("countdownText");
+      if (diffDays > 0) {
+        el.textContent = `${diffDays} days to race`;
+      } else if (diffDays === 0) {
+        el.textContent = "Race Day!";
+      } else {
+        el.textContent = "Race Completed";
+      }
+    }
+
+    function updateGlobalProgress() {
+      const total = trainingPlan.reduce((sum, w) => sum + w.workouts.length, 0);
+      const done = completedSet.size;
+      const pct = Math.round((done / total) * 100);
+      progressBar.style.width = `${pct}%`;
+      progressLabel.textContent = `${done} / ${total} Workouts (${pct}%)`;
+    }
+
+    function saveProgress() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...completedSet]));
+      updateGlobalProgress();
+    }
+
+    function renderWeeks() {
+      weeksContainer.innerHTML = "";
+      const filtered = activePhase === "all"
+        ? trainingPlan
+        : trainingPlan.filter(w => String(w.phase) === activePhase);
+
+      filtered.forEach((weekObj, idx) => {
+        const weekDoneCount = weekObj.workouts.filter((_, wIdx) =>
+          completedSet.has(`w${weekObj.week}-d${wIdx}`)
+        ).length;
+        const isWeekComplete = weekDoneCount === weekObj.workouts.length;
+
+        const card = document.createElement("div");
+        card.className = `week-card ${isWeekComplete ? "completed-week" : ""} ${idx === 0 ? "open" : ""}`;
+
+        card.innerHTML = `
+          <div class="week-header">
+            <div class="week-title-group">
+              <div class="week-title">
+                <span>Week ${weekObj.week}</span>
+                <span class="phase-tag phase-${weekObj.phase}">${weekObj.phaseName}</span>
+              </div>
+              <div class="week-dates">${weekObj.dates}</div>
+            </div>
+            <div class="week-right">
+              <span class="week-count ${isWeekComplete ? "done" : ""}">${weekDoneCount}/${weekObj.workouts.length}</span>
+              <span class="chevron">▼</span>
+            </div>
+          </div>
+          <div class="week-body">
+            ${weekObj.workouts.map((wo, wIdx) => {
+              const id = `w${weekObj.week}-d${wIdx}`;
+              const checked = completedSet.has(id);
+              return `
+                <label class="workout-item ${checked ? "checked" : ""}" for="${id}">
+                  <input type="checkbox" id="${id}" ${checked ? "checked" : ""} />
+                  <div class="workout-content">
+                    <div class="workout-day">${wo.day}</div>
+                    <div class="workout-title">${wo.title}</div>
+                    <div class="workout-desc">${wo.desc}</div>
+                  </div>
+                </label>
+              `;
+            }).join("")}
+          </div>
+        `;
+
+        card.querySelector(".week-header").addEventListener("click", () => {
+          card.classList.toggle("open");
+        });
+
+        card.querySelectorAll('input[type="checkbox"]').forEach((checkbox) => {
+          checkbox.addEventListener("change", (e) => {
+            const id = e.target.id;
+            const item = e.target.closest(".workout-item");
+            if (e.target.checked) {
+              completedSet.add(id);
+              item.classList.add("checked");
+            } else {
+              completedSet.delete(id);
+              item.classList.remove("checked");
+            }
+            saveProgress();
+
+            const newCount = weekObj.workouts.filter((_, wIdx) =>
+              completedSet.has(`w${weekObj.week}-d${wIdx}`)
+            ).length;
+            const badge = card.querySelector(".week-count");
+            badge.textContent = `${newCount}/${weekObj.workouts.length}`;
+            if (newCount === weekObj.workouts.length) {
+              badge.classList.add("done");
+              card.classList.add("completed-week");
+            } else {
+              badge.classList.remove("done");
+              card.classList.remove("completed-week");
+            }
+          });
+        });
+
+        weeksContainer.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    document.querySelectorAll(".filter-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll(".filter-pill").forEach(p => p.classList.remove("active"));
+        pill.classList.add("active");
+        activePhase = pill.dataset.phase;
+        renderWeeks();
+      });
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      if (confirm("Reset all completed workouts?")) {
+        completedSet.clear();
+        saveProgress();
+        renderWeeks();
+      }
+    });
+
+    updateCountdown();
+    updateGlobalProgress();
+    renderWeeks();
+  </script>
+</body>
+</html>
